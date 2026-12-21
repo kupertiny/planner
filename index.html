@@ -114,3 +114,6 @@ const drawOverlapSchedule=()=>{const host=document.querySelector('#timelineConte
 <script>
 document.addEventListener('DOMContentLoaded',()=>{const base=renderTasks;renderTasks=function(){base();drawOverlapSchedule()};drawOverlapSchedule()});
 </script>
+
+<style>.overlap-stack{display:block;position:relative;min-height:76px;margin:8px 0}.overlap-card.is-overlap{position:absolute;top:0;width:82%;min-height:64px;box-shadow:0 2px 8px #2c34301c;backdrop-filter:blur(3px)}.overlap-card.is-overlap:nth-child(1){left:0;z-index:1}.overlap-card.is-overlap:nth-child(2){left:18%;top:12px;z-index:2}.overlap-card.is-overlap:nth-child(3){left:9%;top:24px;z-index:3}.overlap-card.is-overlap:nth-child(n+4){left:18%;top:36px;z-index:4}.overlap-stack:has(.overlap-card.is-overlap){min-height:100px}
+</style>

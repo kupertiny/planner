@@ -110,3 +110,7 @@ document.addEventListener('DOMContentLoaded',()=>{const btn=document.querySelect
 <script>
 const drawOverlapSchedule=()=>{const host=document.querySelector('#timelineContent');if(!host)return;const items=tasks().filter(t=>t.time).map(t=>{const [h,m]=t.time.split(':').map(Number);return{t,start:h*60+m,end:h*60+m+(Number(t.duration)||60)}}).sort((a,b)=>a.start-b.start);if(!items.length){host.innerHTML='<div class="time-empty">Свободный день — дел нет.</div>';return}const groups=[];for(const item of items){const g=groups[groups.length-1];if(g&&item.start<g.end){g.items.push(item);g.end=Math.max(g.end,item.end)}else groups.push({start:item.start,end:item.end,items:[item]})}host.innerHTML=groups.map(g=>{const overlapping=g.items.length>1,itemsHtml=g.items.map(({t,start,end})=>'<div class="overlap-card '+(overlapping?'is-overlap':'')+'"><b>'+t.time+'–'+String(Math.floor(end/60)%24).padStart(2,'0')+':'+String(end%60).padStart(2,'0')+(overlapping?'<i class="overlap-flag">пересечение</i>':'')+'</b><span></span></div>').join('');return '<div class="overlap-stack">'+itemsHtml+'</div>'}).join('');const spans=host.querySelectorAll('.overlap-card span');items.forEach((x,i)=>spans[i].textContent=x.t.text)};const prevRenderOverlap=renderTasks;renderTasks=function(){prevRenderOverlap();drawOverlapSchedule()};drawOverlapSchedule();
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const base=renderTasks;renderTasks=function(){base();drawOverlapSchedule()};drawOverlapSchedule()});
+</script>

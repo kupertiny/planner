@@ -100,3 +100,8 @@ document.addEventListener('DOMContentLoaded',()=>{const render=renderTasks;rende
 </script>
 
 <style>.todaybtn{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:9px!important;padding:7px 11px!important;font-size:11px!important;font-weight:500;box-shadow:none!important}.todaybtn:hover{background:var(--rose-pale)!important;border-color:var(--rose)!important;color:var(--rose)!important}</style>
+
+<style>.avatar{display:none!important}.topright{gap:7px}.todaybtn{position:static!important;margin-left:0!important;order:1;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:11px!important;padding:8px 11px!important;font-size:12px!important;font-weight:500;box-shadow:none!important}.theme-toggle{order:2;margin-left:0!important}.datepill{order:0}@media(max-width:760px){.topright{gap:6px}.todaybtn,.theme-toggle{padding:7px 9px!important;font-size:11px!important}}</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const btn=document.querySelector('#todayBtn'),tr=document.querySelector('.topright');if(btn&&tr)tr.append(btn)});
+</script>
